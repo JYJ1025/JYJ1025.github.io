@@ -1,0 +1,35 @@
+{% assign journal_prefix = entry.journal | slice: 0, 14 | downcase %}
+{% assign venue = site.data.venues[entry.abbr] %}
+{% if entry.arxiv or entry.abbr %}
+  <div class="publication-meta{% if journal_prefix == 'arxiv preprint' %} publication-meta--preprint{% endif %}">
+    {% if entry.arxiv %}
+      <a class="publication-arxiv" href="https://arxiv.org/abs/{{ entry.arxiv | escape }}">arXiv</a>
+    {% endif %}
+    {% if journal_prefix == 'arxiv preprint' and entry.year %}
+      {% assign month_names = 'January,February,March,April,May,June,July,August,September,October,November,December' | split: ',' %}
+      {% assign month_number = entry.month | plus: 0 %}
+      {% assign month_name = entry.month | capitalize %}
+      {% if month_number >= 1 and month_number <= 12 %}
+        {% assign month_index = month_number | minus: 1 %}
+        {% assign month_name = month_names[month_index] %}
+      {% elsif entry.month != blank %}
+        {% assign month_prefix = month_name | slice: 0, 3 %}
+        {% for calendar_month in month_names %}
+          {% assign calendar_prefix = calendar_month | slice: 0, 3 %}
+          {% if month_prefix == calendar_prefix %}
+            {% assign month_name = calendar_month %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+      <span>{{ month_name }} {{ entry.year }}</span>
+    {% endif %}
+    {% if entry.abbr %}
+      {% if venue.url %}
+        <a class="publication-venue" href="{{ venue.url }}">{{ entry.abbr }}</a>
+      {% else %}
+        <span class="publication-venue">{{ entry.abbr }}</span>
+      {% endif %}
+    {% endif %}
+  </div>
+{% endif %}

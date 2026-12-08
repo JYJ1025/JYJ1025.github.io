@@ -26,3 +26,110 @@
   --global-theme-color: #1e3a5f;
   --global-hover-color: #1e3a5f;
 }
+
+#selected-publications > a:not(:hover) {
+  color: var(--global-text-color);
+}
+
+.publications {
+  margin-top: 1.5rem;
+
+  ol.bibliography > li {
+    margin-bottom: 2rem;
+
+    > .row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(0.75rem, 3vw, 1.875rem);
+      margin: 0;
+
+      &:has(> .abbr .preview) {
+        grid-template-columns: clamp(4rem, 18vw, 7.8125rem) minmax(0, 1fr);
+      }
+
+      > * {
+        width: auto;
+        min-width: 0;
+        max-width: none;
+        padding: 0;
+      }
+    }
+
+    .abbr {
+      margin: 0;
+
+      > abbr,
+      &:not(:has(.preview)) {
+        display: none;
+      }
+
+      figure {
+        margin: 0;
+      }
+
+      .preview {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 0.2rem;
+        box-shadow: 0 2px 7px rgba(0, 0, 0, 0.2);
+      }
+    }
+
+    .title {
+      color: var(--global-theme-color);
+      font-weight: 500;
+    }
+
+    .publication-meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.25rem 0.45rem;
+    }
+
+    .publication-arxiv {
+      padding: 0 0.3rem;
+      border-radius: 0.25rem;
+      background-color: #a51d25;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .publication-meta--preprint + .periodical,
+    &:has(.publication-arxiv) .links a[href^="http://arxiv.org/abs/"],
+    &:has(.publication-arxiv) .links a[href^="https://arxiv.org/abs/"] {
+      display: none;
+    }
+
+    .periodical + .periodical,
+    .publication-venue {
+      color: var(--global-text-color-light);
+      font-size: 0.875rem;
+    }
+
+    .periodical,
+    .links {
+      display: inline;
+    }
+
+    .periodical + .periodical {
+      display: inline-block;
+      margin-inline-start: 0.25rem;
+    }
+
+    .links a.btn {
+      margin: 0 0 0 0.35rem;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--global-theme-color);
+      font-size: 0.875rem;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+  }
+}

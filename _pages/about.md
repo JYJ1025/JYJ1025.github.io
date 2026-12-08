@@ -40,7 +40,7 @@ My research focuses on reinforcement learning for reliable and scalable physical
 
 {% include news.liquid limit=true %}
 
-## [Selected Publications](/publications/)
+## [selected publications](/publications/)
 
 {% include selected_papers.liquid %}
 
