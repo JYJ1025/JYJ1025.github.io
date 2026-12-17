@@ -46,5 +46,6 @@ My research aims to build reliable agentic AI for non-stationary environments, w
 
 ## [Honors and awards](/cv/)
 - **POSTECHIAN Fellowship** ($2,000), POSTECH. *September 2025*
+- **Excellence Award**, 2025 Korean Artificial Intelligence Association (KAIA) Summer Conference. *July 2025*
 - **Second Prize**, 2023 TECHATHON: WAVE, POSTECH. *February 2023*
 - **Encouragement Award**, 2021 Undergraduate Group Research Program, POSTECH. *February 2022*
