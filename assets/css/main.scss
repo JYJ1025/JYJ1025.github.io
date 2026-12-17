@@ -174,3 +174,7 @@
     display: none;
   }
 }
+
+#selected-publications + .publications .publication-date {
+  display: none;
+}
